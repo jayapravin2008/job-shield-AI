@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JobShield AI — Spot Fake Jobs Before You Pay</title>
+  <meta name="description" content="JobShield AI helps students, freshers, and job seekers in India detect fake jobs, fake offer letters, and fake HR messages before paying money or sharing documents." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Sticky Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#top" class="logo" aria-label="JobShield AI Home">
+        <span class="logo-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L4 5.5V11.5C4 16.75 7.41 21.56 12 23C16.59 21.56 20 16.75 20 11.5V5.5L12 2Z" fill="url(#shieldGrad)" stroke="#22C55E" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M8.5 12.2L10.8 14.5L15.8 9.5" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="shieldGrad" x1="4" y1="2" x2="20" y2="23" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#22C55E"/>
+                <stop offset="1" stop-color="#38BDF8"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="logo-text">JobShield <span class="logo-accent">AI</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="#checker" data-i18n="nav_check">Check Job</a>
+        <a href="#database" data-i18n="nav_database">Scam Database</a>
+        <a href="#report" data-i18n="nav_report">Report Scam</a>
+        <a href="#how-it-works" data-i18n="nav_how">How It Works</a>
+        <a href="#safety-tips" data-i18n="nav_tips">Safety Tips</a>
+      </nav>
+
+      <div class="nav-controls">
+        <button type="button" class="toggle-btn" id="langToggle" aria-label="Toggle Language English or Tamil" title="Switch Language">
+          <span class="toggle-label" id="langLabel">தமிழ்</span>
+        </button>
+        <button type="button" class="toggle-btn icon-only" id="themeToggle" aria-label="Toggle Dark or Light Mode" title="Toggle Theme">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open Navigation Menu" aria-expanded="false" aria-controls="navLinks">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-glow hero-glow-1" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-2" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <div class="hero-badge" data-i18n="hero_badge">
+          <span class="badge-dot"></span>
+          For Students &amp; Freshers
+        </div>
+        <h1 class="hero-title" data-i18n="hero_title">Spot Fake Jobs Before You Pay</h1>
+        <p class="hero-subtitle" data-i18n="hero_subtitle">
+          Protect yourself from registration fee traps, fake offer letters, WhatsApp task scams, and spoofed HR emails across India. 100% private — all checks run right in your browser.
+        </p>
+        <div class="hero-actions">
+          <a href="#checker" class="btn btn-primary btn-lg" data-i18n="hero_cta_primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
+            Check a Job Now
+          </a>
+          <a href="#report" class="btn btn-secondary btn-lg" data-i18n="hero_cta_secondary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+            Report a Scam
+          </a>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-value" id="statJobsChecked">12,500+</div>
+            <div class="stat-label" data-i18n="stat_checked">Jobs Checked</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="statScamsReported">3,200+</div>
+            <div class="stat-label" data-i18n="stat_reported">Scams Reported</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">98%</div>
+            <div class="stat-label" data-i18n="stat_warned">Users Warned in Time</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Checker Tool Section -->
+    <section class="section" id="checker">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag" data-i18n="checker_tag">AI Scam Analyzer</span>
+          <h2 class="section-title" data-i18n="checker_title">Check Any Job, Offer Letter, or HR Email</h2>
+          <p class="section-subtitle" data-i18n="checker_subtitle">Paste suspicious details below or try one of the sample buttons to see how JobShield AI flags hidden risks.</p>
+        </div>
+
+        <div class="checker-card">
+          <!-- Tabs -->
+          <div class="tab-bar" role="tablist" aria-label="Checker Mode">
+            <button type="button" class="tab-btn active" role="tab" aria-selected="true" aria-controls="panel-job" id="tab-job" data-tab="job" data-i18n="tab_job">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+              Job Post
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-offer" id="tab-offer" data-tab="offer" data-i18n="tab_offer">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+              Offer Letter
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-email" id="tab-email" data-tab="email" data-i18n="tab_email">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+              Recruiter Email
+            </button>
+          </div>
+
+          <!-- Sample Buttons -->
+          <div class="sample-bar">
+            <span class="sample-label" data-i18n="sample_label">Try a sample:</span>
+            <div class="sample-buttons">
+              <button type="button" class="sample-btn sample-scam" data-sample="scam" data-i18n="sample_scam">Scam Job</button>
+              <button type="button" class="sample-btn sample-suspicious" data-sample="suspicious" data-i18n="sample_suspicious">Suspicious Job</button>
+              <button type="button" class="sample-btn sample-genuine" data-sample="genuine" data-i18n="sample_genuine">Genuine Job</button>
+            </div>
+          </div>
+
+          <!-- Inline Validation Alert -->
+          <div class="ui-alert hidden" id="checkerAlert" role="alert" aria-live="polite">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+            <span id="checkerAlertText"></span>
+          </div>
+
+          <!-- TAB 1: Job Post -->
+          <div class="tab-panel active" id="panel-job" role="tabpanel" aria-labelledby="tab-job">
+            <div class="form-group">
+              <div class="label-row">
+                <label for="jobDescription" data-i18n="label_job_desc">Job Description / WhatsApp Message *</label>
+                <span class="char-count" id="jobCharCount">0 chars</span>
+              </div>
+              <textarea id="jobDescription" rows="6" placeholder="Paste the full job description, WhatsApp message, Telegram task offer, or HR chat here..."></textarea>
+            </div>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="jobCompany" data-i18n="label_company">Company Name</label>
+                <input type="text" id="jobCompany" placeholder="e.g., Infosys, Zoho, ABC Solutions" />
+              </div>
+              <div class="form-group">
+                <label for="jobEmail" data-i18n="label_recruiter_email">Recruiter Email</label>
+                <input type="email" id="jobEmail" placeholder="e.g., careers@company.com" />
+              </div>
+              <div class="form-group">
+                <label for="jobSalary" data-i18n="label_salary_month">Salary per Month (₹)</label>
+                <input type="number" id="jobSalary" min="0" placeholder="e.g., 28000" />
+              </div>
+              <div class="form-group">
+                <label for="jobPhone" data-i18n="label_hr_phone">HR Phone Number</label>
+                <input type="tel" id="jobPhone" placeholder="e.g., +91 98765 43210" />
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="button" class="btn btn-primary" id="analyzeJobBtn" data-analyze="job" data-i18n="btn_analyze">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                Analyze Job Risk
+              </button>
+              <button type="button" class="btn btn-ghost" data-clear="job" data-i18n="btn_clear">Clear</button>
+            </div>
+          </div>
+
+          <!-- TAB 2: Offer Letter -->
+          <div class="tab-panel" id="panel-offer" role="tabpanel" aria-labelledby="tab-offer">
+            <div class="form-group">
+              <div class="label-row">
+                <label for="offerText" data-i18n="label_offer_text">Offer Letter Text *</label>
+                <span class="char-count" id="offerCharCount">0 chars</span>
+              </div>
+              <textarea id="offerText" rows="6" placeholder="Paste the full text of the offer letter or appointment email here..."></textarea>
+            </div>
+            <div class="form-grid-3">
+              <div class="form-group">
+                <label for="offerCompany" data-i18n="label_company">Company Name</label>
+                <input type="text" id="offerCompany" placeholder="e.g., TCS, Wipro, Zoho" />
+              </div>
+              <div class="form-group">
+                <label for="offerSalary" data-i18n="label_salary">Salary per Month (₹)</label>
+                <input type="number" id="offerSalary" min="0" placeholder="e.g., 35000" />
+              </div>
+              <div class="form-group">
+                <label for="offerFee" data-i18n="label_joining_fee">Joining Fee Asked (₹)</label>
+                <input type="number" id="offerFee" min="0" placeholder="0 if none" />
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="button" class="btn btn-primary" id="analyzeOfferBtn" data-analyze="offer" data-i18n="btn_analyze_offer">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                Analyze Offer Letter
+              </button>
+              <button type="button" class="btn btn-ghost" data-clear="offer" data-i18n="btn_clear">Clear</button>
+            </div>
+          </div>
+
+          <!-- TAB 3: Recruiter Email -->
+          <div class="tab-panel" id="panel-email" role="tabpanel" aria-labelledby="tab-email">
+            <div class="form-grid-2">
+              <div class="form-group">
+                <div class="label-row">
+                  <label for="recruiterEmailInput" data-i18n="label_recruiter_email_req">Recruiter Email Address *</label>
+                  <span class="char-count" id="emailCharCount">0 chars</span>
+                </div>
+                <input type="email" id="recruiterEmailInput" placeholder="e.g., hr.infosys.careers@gmail.com" />
+              </div>
+              <div class="form-group">
+                <label for="emailCompany" data-i18n="label_company">Company Name</label>
+                <input type="text" id="emailCompany" placeholder="e.g., Infosys, Zoho, Amazon" />
+              </div>
+            </div>
+            <div class="form-group">
+              <div class="label-row">
+                <label for="emailSnippet" data-i18n="label_email_snippet">Email Subject / Message Preview (Optional)</label>
+                <span class="char-count" id="emailSnippetCharCount">0 chars</span>
+              </div>
+              <textarea id="emailSnippet" rows="4" placeholder="Paste the email subject or body to run a deeper scam check (optional)..."></textarea>
+            </div>
+            <div class="form-actions">
+              <button type="button" class="btn btn-primary" id="analyzeEmailBtn" data-analyze="email" data-i18n="btn_analyze_email">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                Analyze Recruiter Email
+              </button>
+              <button type="button" class="btn btn-ghost" data-clear="email" data-i18n="btn_clear">Clear</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Result Panel (hidden before analysis) -->
+        <div class="result-panel hidden" id="resultPanel" aria-live="polite">
+          <div class="result-top">
+            <div class="gauge-wrap">
+              <svg class="risk-gauge" viewBox="0 0 180 180" aria-hidden="true">
+                <circle class="gauge-track" cx="90" cy="90" r="74" />
+                <circle class="gauge-fill" id="gaugeCircle" cx="90" cy="90" r="74" />
+              </svg>
+              <div class="gauge-center">
+                <span class="gauge-score" id="scoreNumber">0</span>
+                <span class="gauge-max">/ 100</span>
+                <span class="gauge-sublabel" data-i18n="result_risk_score">Risk Score</span>
+              </div>
+            </div>
+
+            <div class="result-summary">
+              <div class="verdict-badge" id="verdictBadge">Likely Safe</div>
+              <h3 class="verdict-headline" id="verdictHeadline">Assessment Complete</h3>
+              <p class="verdict-desc" id="verdictDesc"></p>
+              <div class="result-meta" id="resultMeta"></div>
+              <div class="progress-bar-wrap" aria-hidden="true">
+                <div class="progress-bar-fill" id="scoreProgressBar"></div>
+              </div>
+              <div class="score-scale">
+                <span class="scale-safe">0–30 Likely Safe</span>
+                <span class="scale-warn">31–65 Suspicious</span>
+                <span class="scale-risk">66–100 High Risk</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="result-grid">
+            <div class="result-box flags-box">
+              <h4 class="result-box-title">
+                <span class="dot dot-red"></span>
+                <span data-i18n="result_red_flags">Red Flags Found</span>
+                <span class="count-pill pill-red" id="redFlagCount">0</span>
+              </h4>
+              <ul class="signal-list" id="redFlagsList"></ul>
+            </div>
+
+            <div class="result-box positive-box">
+              <h4 class="result-box-title">
+                <span class="dot dot-green"></span>
+                <span data-i18n="result_positive">Positive Signals</span>
+                <span class="count-pill pill-green" id="positiveCount">0</span>
+              </h4>
+              <ul class="signal-list" id="positiveList"></ul>
+            </div>
+          </div>
+
+          <div class="result-box next-steps-box">
+            <h4 class="result-box-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+              <span data-i18n="result_next_steps">What To Do Next</span>
+            </h4>
+            <ul class="next-steps-list" id="nextStepsList"></ul>
+          </div>
+
+          <div class="result-actions">
+            <button type="button" class="btn btn-secondary" id="copyReportBtn" data-i18n="btn_copy_report">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              Copy Report
+            </button>
+            <button type="button" class="btn btn-whatsapp" id="shareWhatsappBtn" data-i18n="btn_share_wa">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+              Share on WhatsApp
+            </button>
+            <button type="button" class="btn btn-secondary" id="downloadReportBtn" data-i18n="btn_download_txt">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              Download Report (.txt)
+            </button>
+            <button type="button" class="btn btn-primary" id="checkAnotherBtn" data-i18n="btn_check_another">
+              Check Another Job
+            </button>
+          </div>
+        </div>
+
+        <!-- Check History (Last 5 checks from localStorage) -->
+        <div class="history-card" id="historySection">
+          <div class="history-header">
+            <div>
+              <h3 class="history-title" data-i18n="history_title">Recent Check History</h3>
+              <p class="history-sub" data-i18n="history_sub">Your last 5 checks saved privately on this device.</p>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" id="clearHistoryBtn" data-i18n="btn_clear_history">Clear History</button>
+          </div>
+          <div class="history-list" id="historyList">
+            <p class="empty-state" data-i18n="history_empty">No checks yet. Analyze a job above to see your history here.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scam Database Section -->
+    <section class="section section-alt" id="database">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag" data-i18n="db_tag">Community Alert Feed</span>
+          <h2 class="section-title" data-i18n="db_title">Verified Scam Database</h2>
+          <p class="section-subtitle" data-i18n="db_subtitle">Search reported fake HR numbers, upfront fee demands, and WhatsApp task scams shared by Indian job seekers.</p>
+        </div>
+
+        <div class="db-controls">
+          <div class="search-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="search" id="scamSearchInput" placeholder="Search company, HR name, phone, or scam keyword..." aria-label="Search Scam Database" />
+          </div>
+          <div class="filter-bar" role="group" aria-label="Filter scams by type">
+            <button type="button" class="filter-btn active" data-filter="All" data-i18n="filter_all">All</button>
+            <button type="button" class="filter-btn" data-filter="Upfront Fee" data-i18n="filter_fee">Upfront Fee</button>
+            <button type="button" class="filter-btn" data-filter="Fake Offer" data-i18n="filter_offer">Fake Offer</button>
+            <button type="button" class="filter-btn" data-filter="Task Scam" data-i18n="filter_task">Task Scam</button>
+            <button type="button" class="filter-btn" data-filter="WhatsApp HR" data-i18n="filter_wa">WhatsApp HR</button>
+          </div>
+        </div>
+
+        <div class="scam-grid" id="scamDatabaseGrid"></div>
+        <p class="empty-state hidden" id="scamEmptyState" data-i18n="db_empty">No scam reports match your search or filter. Try clearing the search box.</p>
+      </div>
+    </section>
+
+    <!-- Report a Scam Section -->
+    <section class="section" id="report">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag" data-i18n="report_tag">Help Others Stay Safe</span>
+          <h2 class="section-title" data-i18n="report_title">Report a Job Scam</h2>
+          <p class="section-subtitle" data-i18n="report_subtitle">Encountered a fake recruiter or upfront fee trap? Add it here — your report immediately appears at the top of the Scam Database.</p>
+        </div>
+
+        <div class="report-card">
+          <div class="ui-alert hidden" id="reportAlert" role="alert" aria-live="polite"></div>
+
+          <form id="reportForm" novalidate>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="reportCompany" data-i18n="report_company">Company / HR Name *</label>
+                <input type="text" id="reportCompany" required placeholder="e.g., Fake Infosys HR / Rohit Verma" />
+              </div>
+              <div class="form-group">
+                <label for="reportPhone" data-i18n="report_phone">Phone Number</label>
+                <input type="tel" id="reportPhone" placeholder="e.g., +91 98XXX XXXXX" />
+              </div>
+              <div class="form-group">
+                <label for="reportEmail" data-i18n="report_email">Recruiter Email</label>
+                <input type="email" id="reportEmail" placeholder="e.g., hr.fake@gmail.com" />
+              </div>
+              <div class="form-group">
+                <label for="reportType" data-i18n="report_type">Scam Type *</label>
+                <select id="reportType" required>
+                  <option value="">Select scam type</option>
+                  <option value="Upfront Fee">Upfront Fee</option>
+                  <option value="Fake Offer">Fake Offer</option>
+                  <option value="Task Scam">Task Scam</option>
+                  <option value="WhatsApp HR">WhatsApp HR</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="reportAmount" data-i18n="report_amount">Amount Asked (₹)</label>
+                <input type="number" id="reportAmount" min="0" placeholder="e.g., 2500" />
+              </div>
+              <div class="form-group form-hint-box">
+                <span class="hint-title" data-i18n="report_privacy_title">Privacy Note</span>
+                <p data-i18n="report_privacy_desc">Please avoid posting your own Aadhaar, PAN, OTP, or bank account numbers. Only share scammer details.</p>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="reportDesc" data-i18n="report_desc">Description of the Scam *</label>
+              <textarea id="reportDesc" rows="4" required placeholder="Explain how they contacted you, what they promised, and what fee or documents they asked for..."></textarea>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary btn-lg" data-i18n="btn_submit_report">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                Submit Scam Report
+              </button>
+              <button type="reset" class="btn btn-ghost" data-i18n="btn_reset">Reset Form</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="section section-alt" id="how-it-works">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag" data-i18n="how_tag">Simple 3-Step Protection</span>
+          <h2 class="section-title" data-i18n="how_title">How JobShield AI Works</h2>
+          <p class="section-subtitle" data-i18n="how_subtitle">Verify suspicious messages in seconds before paying any deposit or forwarding ID proofs.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-number">01</div>
+            <div class="step-icon" aria-hidden="true">📋</div>
+            <h3 data-i18n="step1_title">Paste Job</h3>
+            <p data-i18n="step1_desc">Copy the job post, WhatsApp message, offer letter text, or recruiter email and paste it into the checker tool.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-number">02</div>
+            <div class="step-icon" aria-hidden="true">🔍</div>
+            <h3 data-i18n="step2_title">AI Checks Red Flags</h3>
+            <p data-i18n="step2_desc">Our rule-based risk engine scans for 13+ scam indicators like UPI fees, free-mail HR IDs, and OTP requests — plus genuine trust signals.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-number">03</div>
+            <div class="step-icon" aria-hidden="true">🛡️</div>
+            <h3 data-i18n="step3_title">Get Risk Report</h3>
+            <p data-i18n="step3_desc">Receive an instant 0–100 risk score, explained flags, and clear next steps you can copy, download, or share on WhatsApp.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Common Job Scams Section -->
+    <section class="section" id="common-scams">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag" data-i18n="common_tag">Know The Patterns</span>
+          <h2 class="section-title" data-i18n="common_title">6 Common Job Scams in India</h2>
+          <p class="section-subtitle" data-i18n="common_subtitle">Recognize these tactics early so scammers can never catch you off guard.</p>
+        </div>
+
+        <div class="common-grid">
+          <article class="common-card">
+            <div class="common-icon icon-red">₹</div>
+            <h3 data-i18n="scam1_title">Registration Fee Scam</h3>
+            <p class="common-desc">Fake agencies demand ₹500 to ₹5,000 as refundable registration, ID card, or training fee before sending an interview call.</p>
+            <ul class="warning-signs">
+              <li>Asks payment via GPay, PhonePe, or personal UPI</li>
+              <li>Promises 100% refund after first salary</li>
+              <li>Pressures you to "pay today to confirm slot"</li>
+            </ul>
+          </article>
+
+          <article class="common-card">
+            <div class="common-icon icon-red">📄</div>
+            <h3 data-i18n="scam2_title">Fake Offer Letter</h3>
+            <p class="common-desc">PDF letters using stolen logos of TCS, Infosys, Wipro, or Indigo claiming direct selection without any real interview.</p>
+            <ul class="warning-signs">
+              <li>Sent from Gmail, Yahoo, or Outlook addresses</li>
+              <li>Contains grammar mistakes and urgent deadlines</li>
+              <li>Demands a "security deposit" for onboarding</li>
+            </ul>
+          </article>
+
+          <article class="common-card">
+            <div class="common-icon icon-yellow">👍</div>
+            <h3 data-i18n="scam3_title">Like / Review Task Scam</h3>
+            <p class="common-desc">Scammers pay ₹150–₹300 initially for liking YouTube videos or rating hotels, then trap you into "prepaid tasks" for big money.</p>
+            <ul class="warning-signs">
+              <li>Moves chat quickly to Telegram task groups</li>
+              <li>Promises ₹3,000–₹8,000 per day from mobile</li>
+              <li>Freezes "wallet earnings" until you deposit more</li>
+            </ul>
+          </article>
+
+          <article class="common-card">
+            <div class="common-icon icon-yellow">⌨️</div>
+            <h3 data-i18n="scam4_title">Data Entry Scam</h3>
+            <p class="common-desc">Offers ₹45,000+ for simple copy-paste or PDF-to-Word typing, then threatens legal action if you miss impossible accuracy rules.</p>
+            <ul class="warning-signs">
+              <li>Unrealistic pay for zero skills or experience</li>
+              <li>Asks to sign an e-stamp bond with penalty fee</li>
+              <li>Threatens fake lawyer calls for ₹5,000–₹15,000</li>
+            </ul>
+          </article>
+
+          <article class="common-card">
+            <div class="common-icon icon-blue">💬</div>
+            <h3 data-i18n="scam5_title">Fake HR on WhatsApp</h3>
+            <p class="common-desc">Random WhatsApp messages from unknown numbers claiming "HR Manager from Amazon/Flipkart" offering urgent WFH roles.</p>
+            <ul class="warning-signs">
+              <li>Refuses official email or video interview</li>
+              <li>Uses generic stock profile photo &amp; international numbers</li>
+              <li>Redirects to unverified links or Telegram bots</li>
+            </ul>
+          </article>
+
+          <article class="common-card">
+            <div class="common-icon icon-red">💻</div>
+            <h3 data-i18n="scam6_title">Equipment / Laptop Scam</h3>
+            <p class="common-desc">Fake remote employers instruct freshers to buy a laptop, headset, or welcome kit through their vendor link or pay shipping charges.</p>
+            <ul class="warning-signs">
+              <li>Requests "refundable laptop deposit" before Day 1</li>
+              <li>Sends fake cheque or asks you to pay delivery agent</li>
+              <li>Genuine companies ship laptops at zero cost to you</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Safety Tips Section -->
+    <section class="section section-alt" id="safety-tips">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag" data-i18n="tips_tag">Fresher Safety Checklist</span>
+          <h2 class="section-title" data-i18n="tips_title">Golden Rules Before Accepting Any Job</h2>
+          <p class="section-subtitle" data-i18n="tips_subtitle">Tick each safety check before replying to a recruiter or sharing personal documents.</p>
+        </div>
+
+        <div class="tips-wrapper">
+          <div class="tips-progress-head">
+            <span data-i18n="tips_progress_label">Checklist Progress</span>
+            <span class="tips-progress-count" id="tipsProgressCount">0 / 6 Completed</span>
+          </div>
+          <div class="tips-bar-track">
+            <div class="tips-bar-fill" id="tipsProgressFill"></div>
+          </div>
+
+          <div class="checklist-grid" id="safetyChecklist">
+            <label class="check-item">
+              <input type="checkbox" class="safety-checkbox" />
+              <span class="custom-check" aria-hidden="true"></span>
+              <div class="check-content">
+                <strong data-i18n="tip1_title">Never pay for a job</strong>
+                <span>Genuine companies never charge registration, training, ID card, laptop, or security deposit fees.</span>
+              </div>
+            </label>
+
+            <label class="check-item">
+              <input type="checkbox" class="safety-checkbox" />
+              <span class="custom-check" aria-hidden="true"></span>
+              <div class="check-content">
+                <strong data-i18n="tip2_title">Verify company email domain</strong>
+                <span>Look for <code>@company.com</code>. Reject recruiters impersonating big brands using <code>@gmail.com</code> or <code>@yahoo.com</code>.</span>
+              </div>
+            </label>
+
+            <label class="check-item">
+              <input type="checkbox" class="safety-checkbox" />
+              <span class="custom-check" aria-hidden="true"></span>
+              <div class="check-content">
+                <strong data-i18n="tip3_title">Check LinkedIn &amp; official website</strong>
+                <span>Verify the recruiter's LinkedIn profile and confirm the job ID directly on the company's official careers page.</span>
+              </div>
+            </label>
+
+            <label class="check-item">
+              <input type="checkbox" class="safety-checkbox" />
+              <span class="custom-check" aria-hidden="true"></span>
+              <div class="check-content">
+                <strong data-i18n="tip4_title">Never share OTP, Aadhaar, or PAN early</strong>
+                <span>Do not send bank details, OTPs, Aadhaar, or PAN images before clearing interviews and verifying your offer.</span>
+              </div>
+            </label>
+
+            <label class="check-item">
+              <input type="checkbox" class="safety-checkbox" />
+              <span class="custom-check" aria-hidden="true"></span>
+              <div class="check-content">
+                <strong data-i18n="tip5_title">Attend a proper interview</strong>
+                <span>Real hiring includes HR, aptitude, or technical rounds — never "direct selection" over WhatsApp alone.</span>
+              </div>
+            </label>
+
+            <label class="check-item">
+              <input type="checkbox" class="safety-checkbox" />
+              <span class="custom-check" aria-hidden="true"></span>
+              <div class="check-content">
+                <strong data-i18n="tip6_title">Know India's cybercrime helpline (1930)</strong>
+                <span>If you already lost money to a job scam, call <strong>1930</strong> immediately or report at <strong>cybercrime.gov.in</strong>.</span>
+              </div>
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag" data-i18n="faq_tag">Questions &amp; Answers</span>
+          <h2 class="section-title" data-i18n="faq_title">Frequently Asked Questions</h2>
+        </div>
+
+        <div class="faq-list" id="faqList">
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Do genuine IT or corporate companies in India ever charge a joining fee?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>No. Legitimate employers such as TCS, Infosys, Wipro, Zoho, Amazon, and verified startups never ask freshers to pay a registration fee, training deposit, laptop fee, or processing charge to join. If anyone asks for money via UPI, GPay, PhonePe, or Paytm before or during onboarding, treat it as a scam.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Is my pasted job description or offer letter sent to any server?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>No. JobShield AI runs 100% locally in your web browser using JavaScript. No personal messages, emails, or offer letters are uploaded anywhere. Your last 5 checks and any scam reports you add are stored only in your own browser's localStorage.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Can a fake offer letter have a real company's logo and CIN number?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Yes. Scammers easily copy logos, addresses, and CIN numbers from Google to make PDFs look official. Always verify the sender's email domain, check that the offer followed real interviews, and cross-check the job reference number on the company's official careers website.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>What should I do if I already paid money or shared Aadhaar/PAN?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Stop all communication immediately and do not pay any "release" or "GST" fees. Call India's National Cyber Crime Helpline at <strong>1930</strong> right away, file a complaint at <strong>cybercrime.gov.in</strong> with screenshots and UPI transaction IDs, inform your bank, and lock your Aadhaar biometrics via the mAadhaar app if shared.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>A job scored "Likely Safe" (under 30). Is it 100% guaranteed genuine?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>No automated tool can guarantee a job is genuine. A low score simply means no common scam signals were detected in the text you provided. Always confirm the role on the official company website and remain cautious if someone later asks for money, OTPs, or personal bank details.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#top" class="logo">
+            <span class="logo-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2L4 5.5V11.5C4 16.75 7.41 21.56 12 23C16.59 21.56 20 16.75 20 11.5V5.5L12 2Z" fill="url(#shieldGradFooter)" stroke="#22C55E" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M8.5 12.2L10.8 14.5L15.8 9.5" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+                <defs>
+                  <linearGradient id="shieldGradFooter" x1="4" y1="2" x2="20" y2="23" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#22C55E"/>
+                    <stop offset="1" stop-color="#38BDF8"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </span>
+            <span class="logo-text">JobShield <span class="logo-accent">AI</span></span>
+          </a>
+          <p class="footer-tagline" data-i18n="footer_tagline">Protecting Indian students, freshers, and job seekers from fake jobs before they lose money or identity documents.</p>
+        </div>
+
+        <div class="footer-links-col">
+          <h4 data-i18n="footer_quick">Quick Links</h4>
+          <ul>
+            <li><a href="#checker" data-i18n="nav_check">Check Job</a></li>
+            <li><a href="#database" data-i18n="nav_database">Scam Database</a></li>
+            <li><a href="#report" data-i18n="nav_report">Report Scam</a></li>
+            <li><a href="#how-it-works" data-i18n="nav_how">How It Works</a></li>
+            <li><a href="#safety-tips" data-i18n="nav_tips">Safety Tips</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links-col">
+          <h4 data-i18n="footer_emergency">Emergency Help (India)</h4>
+          <p class="footer-helpline">Cybercrime Helpline: <strong>1930</strong></p>
+          <p class="footer-helpline">Portal: <a href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer">cybercrime.gov.in</a></p>
+        </div>
+      </div>
+
+      <div class="footer-disclaimer">
+        <p data-i18n="footer_disclaimer">JobShield AI is a guidance tool and does not guarantee a job is genuine. Always verify on the official company website.</p>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 JobShield AI. Built for safe job hunting in India.</span>
+        <span>Privacy-first · Runs 100% in your browser</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
